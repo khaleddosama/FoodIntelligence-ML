@@ -33,6 +33,10 @@ secrets.json
 # Local datasets and generated ML artifacts
 **/data/raw/
 **/data/processed/
+!food_image_classification/data/processed/
+food_image_classification/data/processed/*
+!food_image_classification/data/processed/fruits_5_classes/
+!food_image_classification/data/processed/fruits_5_classes/**
 **/data/**/*.csv
 **/data/**/*.parquet
 **/data/**/*.zip
