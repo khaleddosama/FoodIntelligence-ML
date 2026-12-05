@@ -1,0 +1,2 @@
+Model,Best_C,Test_Accuracy,Macro_Precision,Macro_Recall,Macro_F1
+Logistic Regression,0.1,0.95,0.9484,0.949,0.9485
