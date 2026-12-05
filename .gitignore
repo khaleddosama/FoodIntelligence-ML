@@ -40,9 +40,6 @@ food_image_classification/data/processed/*
 !food_image_classification/data/processed/fruits_5_classes/
 !food_image_classification/data/processed/fruits_5_classes/**
 
-# CSV datasets
-**/data/**/*.csv
-
 # SpamDetector exceptions
 !SpamDetector/data/spam.csv
 !SpamDetector/data/processed_spam.csv
