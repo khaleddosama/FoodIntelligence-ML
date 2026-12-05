@@ -33,7 +33,6 @@ secrets.json
 # Local datasets and generated ML artifacts
 **/data/raw/
 **/data/processed/
-**/data/**/*.csv
 **/data/**/*.parquet
 **/data/**/*.zip
 **/data/**/*.tar.gz
