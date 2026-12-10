@@ -7,6 +7,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv_*/
 venv/
 env/
 ENV/
@@ -56,3 +57,8 @@ wandb/
 *.log
 *.bak
 *~
+
+# Local dashboard test reports and food price inference artifacts
+/food_image_test_results.csv
+/spam_test_results.csv
+/food_price_prediction/models/*.pkl
