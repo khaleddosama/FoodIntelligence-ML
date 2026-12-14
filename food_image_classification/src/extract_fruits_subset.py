@@ -9,15 +9,15 @@ from PIL import Image
 # Paths
 ZIP_PATH = Path(r"F:\Temp\fruits.zip")
 DESTINATION = Path(
-    r"F:\FoodIntelligence-ML\food_image_classification\data\processed\fruits_5_classes"
+    r"F:\FoodIntelligence-ML\food_image_classification\data\processed\fruits_5_classes_70_15_15"
 )
 
 # Sampling configuration
 SEED = 42
 SAMPLE_COUNTS = {
-    "Training": 400,
-    "Validation": 200,
-    "Test": 200,
+    "Training": 560,
+    "Validation": 120,
+    "Test": 120,
 }
 
 FRUITS = ["Apple", "Avocado", "Banana", "Orange", "Pear"]

@@ -31,15 +31,18 @@ ENV/
 credentials.json
 secrets.json
 
+# Trained machine learning models (kept locally)
+food_image_classification/models/*.joblib
+
 # Local datasets and generated ML artifacts
 **/data/raw/
-**/data/processed/
+**/data/processed/*
 
-# Food image classification exceptions
-!food_image_classification/data/processed/
-food_image_classification/data/processed/*
-!food_image_classification/data/processed/fruits_5_classes/
-!food_image_classification/data/processed/fruits_5_classes/**
+# Track only the original 70/15/15 fruit dataset
+!food_image_classification/data/processed/fruits_5_classes_70_15_15/
+!food_image_classification/data/processed/fruits_5_classes_70_15_15/**
+
+
 
 # SpamDetector exceptions
 !SpamDetector/data/spam.csv
@@ -62,3 +65,7 @@ wandb/
 /food_image_test_results.csv
 /spam_test_results.csv
 /food_price_prediction/models/*.pkl
+
+# Fruit image datasets (kept locally)
+food_image_classification/data/processed/fruits_5_classes/
+food_image_classification/data/processed/fruits_5_classes_70_15_15/
