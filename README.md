@@ -248,7 +248,7 @@ FoodIntelligence-ML/
 
 ### Prerequisites
 
-- Python installed on your system.
+- Python 3.11 (including Tcl/Tk support)
 - Git installed on your system.
 - Windows operating system for running the provided batch scripts.
 
