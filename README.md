@@ -1,55 +1,59 @@
 # Food Intelligence ML
 
-An integrated Machine Learning project that combines food price prediction, fruit image classification, and spam message detection in one desktop application.
+An integrated Machine Learning project that combines food price prediction, fruit image classification, and spam message detection into a single desktop application.
 
 The project demonstrates how different Machine Learning techniques can be applied to real-world problems involving numerical, image, and text data.
 
 ## Project Overview
 
-**Food Intelligence ML** consists of three independent Machine Learning modules integrated into a single graphical user interface (GUI):
+**Food Intelligence ML** consists of three independent Machine Learning modules integrated into a unified Graphical User Interface (GUI).
 
-1. **Food Price Prediction:** Predicts food prices using numerical data and regression algorithms.
-2. **Food Image Classification:** Classifies fruit images into five different categories using image processing and classification algorithms.
+1. **Food Price Prediction:** Predicts food prices using historical numerical data and regression algorithms.
+2. **Food Image Classification:** Classifies fruit images into five different categories using image processing and Machine Learning classification algorithms.
 3. **Spam Message Detection:** Identifies whether a text message is Spam or Ham using Natural Language Processing (NLP).
 
-The application provides a unified dashboard where users can access each module without needing to train the models again.
+The application provides a unified dashboard where users can access all three modules and make predictions using previously trained and saved models without retraining them every time.
 
 ## Project Objectives
 
-- Apply different Machine Learning algorithms to different data types.
-- Understand and implement regression, classification, and clustering techniques.
+- Apply different Machine Learning algorithms to different types of data.
+- Understand and implement Regression, Classification, and Clustering techniques.
 - Perform data preprocessing and feature extraction.
 - Train, evaluate, and compare multiple Machine Learning models.
-- Save trained models and reuse them for predictions.
-- Integrate the models into a user-friendly desktop application.
+- Implement ensemble learning techniques to improve classification performance.
+- Save trained models and preprocessing components for reuse.
+- Integrate multiple Machine Learning solutions into a user-friendly desktop application.
 
-## Project Modules
+# Project Modules
 
-### 1. Food Price Prediction
+## 1. Food Price Prediction
 
 **Objective:** Predict food prices using historical market data.
 
-**Dataset:** World Food Programme (WFP) food price data, using the India subset.
+**Dataset:** World Food Programme (WFP) food price dataset, using the India subset.
 
-**Machine Learning Algorithms:**
+### Machine Learning Algorithms
+
 - Linear Regression
 - K-Nearest Neighbors (KNN) Regressor
 
-**Workflow:**
+### Workflow
+
 1. Load and explore the dataset.
 2. Perform data cleaning and preprocessing.
-3. Analyze the data using Exploratory Data Analysis (EDA).
-4. Prepare the features and target variable.
+3. Conduct Exploratory Data Analysis (EDA).
+4. Prepare the input features (X) and target variable (y).
 5. Train Linear Regression and KNN Regression models.
 6. Evaluate and compare model performance.
 7. Save the trained model and preprocessing objects for future predictions.
 
-**Evaluation Metrics:**
+### Evaluation Metrics
+
 - Mean Absolute Error (MAE)
 - Root Mean Squared Error (RMSE)
 - R-squared (R²)
 
-**Model Results:**
+### Model Results
 
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
@@ -58,20 +62,23 @@ The application provides a unified dashboard where users can access each module 
 
 **Best Model:** KNN Regressor, based on the reported evaluation results.
 
-### 2. Food Image Classification
+---
+
+## 2. Food Image Classification
 
 **Objective:** Classify fruit images into five categories using image processing, feature extraction, and Machine Learning classification algorithms.
 
 **Dataset:** A selected subset of the Fruits-360 dataset containing 4,000 images.
 
-**Classes:**
+### Classes
+
 - Apple
 - Avocado
 - Banana
 - Orange
 - Pear
 
-**Dataset Distribution:**
+### Dataset Distribution
 
 | Split | Images per Class | Total Images |
 |---|---:|---:|
@@ -80,7 +87,7 @@ The application provides a unified dashboard where users can access each module 
 | Testing | 120 | 600 |
 | **Total** | **800** | **4,000** |
 
-**Image Preprocessing and Feature Extraction:**
+### Image Preprocessing and Feature Extraction
 
 The following preprocessing steps are applied to each fruit image:
 
@@ -91,21 +98,23 @@ The following preprocessing steps are applied to each fruit image:
 5. Extract Histogram of Oriented Gradients (HOG) features to capture shape and edge information.
 6. Apply feature scaling where required by the classification models.
 
-**Machine Learning Algorithms:**
+### Machine Learning Algorithms
 
 **Supervised Learning:**
+
 - Logistic Regression
 - K-Nearest Neighbors (KNN) Classifier
 - Weighted Soft Voting Ensemble (Logistic Regression + KNN)
 
 **Unsupervised Learning:**
+
 - K-Means Clustering
 
-**Weighted Soft Voting Ensemble:**
+### Weighted Soft Voting Ensemble
 
-To improve classification performance, a Weighted Soft Voting Ensemble was implemented by combining Logistic Regression and KNN.
+To improve fruit classification performance, a Weighted Soft Voting Ensemble was implemented by combining Logistic Regression and KNN classifiers.
 
-The ensemble combines the class probability predictions generated by both models using weighted averaging.
+Instead of simply selecting the prediction of one classifier, the ensemble combines the probability predictions generated by both models using weighted averaging.
 
 The selected weights are:
 
@@ -116,30 +125,40 @@ The selected weights are:
 
 The weights were selected based on validation Macro F1 performance.
 
-The final prediction is determined by selecting the class with the highest weighted average probability. This approach combines the predictions of both classifiers while giving more influence to Logistic Regression.
+The final prediction is calculated using:
 
-**Evaluation Metrics:**
+**Final Probability = (2 × LR Probability + 1 × KNN Probability) / 3**
+
+The class with the highest final probability is selected as the predicted fruit category.
+
+The probability outputs are aligned according to the class order before combining them to ensure that probabilities from the same fruit category are correctly compared.
+
+### Evaluation Metrics
+
+**Classification:**
 - Accuracy
 - Precision
 - Recall
 - F1-Score
+
+**Clustering:**
 - Silhouette Score
 - Adjusted Rand Index (ARI)
 - Normalized Mutual Information (NMI)
 
-**Classification Results:**
+### Classification Results
 
 The supervised models were evaluated using cross-validation, validation data, and an independent test set.
 
 | Metric | Logistic Regression | KNN | Weighted Soft Voting |
 |---|---:|---:|---:|
-| Cross-Validation Accuracy | 95.82% | 92.93% | --- |
+| Cross-Validation Accuracy | 95.82% | 92.93% | — |
 | Validation Accuracy | 94.67% | 92.67% | 95.17% |
 | Test Accuracy | 96.17% | 94.17% | **97.00%** |
 
-The Weighted Soft Voting Ensemble achieved the highest test accuracy among the evaluated classification approaches.
+**Best Classification Model:** Weighted Soft Voting Ensemble, achieving 97.00% test accuracy.
 
-**Clustering Results:**
+### Clustering Results
 
 | Metric | K-Means |
 |---|---:|
@@ -147,22 +166,23 @@ The Weighted Soft Voting Ensemble achieved the highest test accuracy among the e
 | Adjusted Rand Index (ARI) | 0.1635 |
 | Normalized Mutual Information (NMI) | 0.3255 |
 
-**Best Classification Model:** Weighted Soft Voting Ensemble, achieving 97.00% test accuracy.
+### Model Saving and Prediction
 
-**Model Saving and Prediction:**
+The final Weighted Soft Voting Ensemble is saved using Joblib as:
 
-The trained ensemble model is saved using Joblib as `ensemble_model.joblib`.
+`ensemble_model.joblib`
 
 A separate inference script, `predict.py`, was developed to classify new fruit images without retraining the models.
 
 The prediction workflow includes:
 
 1. Loading the saved ensemble model.
-2. Applying the same image preprocessing and HOG feature extraction used during training.
-3. Generating class probabilities using Logistic Regression and KNN.
-4. Aligning the probability outputs of both models.
-5. Applying Weighted Soft Voting.
-6. Returning the predicted fruit category and its corresponding probability.
+2. Applying the same image preprocessing used during training.
+3. Extracting HOG features from the input image.
+4. Generating class probabilities using Logistic Regression and KNN.
+5. Aligning the probability outputs of both models.
+6. Applying Weighted Soft Voting using the selected weights.
+7. Returning the predicted fruit category and its corresponding probability.
 
 **Example Usage:**
 
@@ -176,13 +196,17 @@ predicted_class, probability = predict_image(image_path)
 print("Predicted Fruit:", predicted_class)
 print("Prediction Probability:", probability)
 ```
-### 3. Spam Message Detection
+
+---
+
+## 3. Spam Message Detection
 
 **Objective:** Classify text messages as Spam or Ham using Natural Language Processing (NLP) and Machine Learning algorithms.
 
 **Dataset:** SMS Spam Collection dataset.
 
-**NLP Preprocessing Workflow:**
+### NLP Preprocessing Workflow
+
 1. Load the SMS dataset.
 2. Convert text messages to lowercase.
 3. Remove HTML tags, digits, and punctuation.
@@ -190,24 +214,27 @@ print("Prediction Probability:", probability)
 5. Apply Porter Stemming.
 6. Convert text into numerical features using a saved vectorizer.
 
-**Machine Learning Algorithms:**
+### Machine Learning Algorithms
+
 - Logistic Regression
 - Linear Support Vector Machine (Linear SVM)
 
-**Evaluation Metrics:**
+### Evaluation Metrics
+
 - Accuracy
 - Precision
 - Recall
 - F1-Score
 - Confusion Matrix
 
-**Test Dataset:**
+### Test Dataset
 
 The evaluation was performed on 761 messages:
+
 - Ham: 673 messages.
 - Spam: 88 messages.
 
-**Model Evaluation Results:**
+### Model Evaluation Results
 
 | Metric | Logistic Regression | Linear SVM |
 |---|---:|---:|
@@ -221,37 +248,48 @@ The evaluation was performed on 761 messages:
 | Macro F1-Score | 94.59% | 93.61% |
 | Weighted F1-Score | 97.84% | 97.44% |
 
-**Confusion Matrix Results:**
+### Confusion Matrix Results
 
 | Model | True Negatives | False Positives | False Negatives | True Positives |
 |---|---:|---:|---:|---:|
 | Logistic Regression | 670 | 3 | 13 | 75 |
 | Linear SVM | 668 | 5 | 14 | 74 |
 
-**Best Model:** Logistic Regression achieved the best overall performance, with 97.90% accuracy and a 90.36% Spam F1-Score.
+### Best Model
+
+Logistic Regression achieved the best overall performance, with:
+
+- 97.90% Accuracy.
+- 90.36% Spam F1-Score.
+- 96.15% Spam Precision.
+- 85.23% Spam Recall.
 
 **Prediction Output:**
+
 - Spam
 - Ham
 
 The trained models and text vectorizer are saved and reused by the desktop application to classify new messages without retraining.
 
-## Technologies and Tools
+---
+
+# Technologies and Tools
 
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
+| Python 3.11 | Main programming language |
 | Pandas | Data manipulation and analysis |
 | NumPy | Numerical operations |
 | Matplotlib / Seaborn | Data visualization |
 | Scikit-learn | Machine Learning algorithms and evaluation |
 | OpenCV / Scikit-image | Image processing and HOG feature extraction |
+| Pillow | Image loading and preprocessing |
 | NLTK | Natural Language Processing |
 | Joblib / Pickle | Saving and loading trained models |
 | Tkinter | Desktop GUI development |
 | Git & GitHub | Version control and project collaboration |
 
-## Project Structure
+# Project Structure
 
 ```text
 FoodIntelligence-ML/
@@ -288,20 +326,24 @@ FoodIntelligence-ML/
 ├── requirements_image.txt
 ├── requirements_numeric.txt
 ├── requirements_spam.txt
+│
 ├── Setup.bat
 ├── Run_Dashboard.bat
 └── README.md
 ```
 
-## Installation and Setup
+# Installation and Setup
 
-### Prerequisites
+## Prerequisites
 
-- Python 3.11 (including Tcl/Tk support)
+Before running the application, make sure you have:
+
+- Windows operating system.
+- Python 3.11 with Tcl/Tk support.
 - Git installed on your system.
-- Windows operating system for running the provided batch scripts.
+- Internet connection for installing dependencies.
 
-### 1. Clone the Repository
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/khaleddosama/FoodIntelligence-ML.git
@@ -313,7 +355,7 @@ Navigate to the project directory:
 cd FoodIntelligence-ML
 ```
 
-### 2. Set Up the Environment
+## 2. Set Up the Environment
 
 Run the setup script:
 
@@ -321,32 +363,51 @@ Run the setup script:
 Setup.bat
 ```
 
-This script prepares the project environments and installs the required dependencies.
+The setup script automatically:
 
-### 3. Run the Application
+1. Checks for Python 3.11 and Tcl/Tk support.
+2. Creates three separate virtual environments.
+3. Installs the required dependencies for each Machine Learning module.
+4. Downloads the required NLTK stopwords dataset.
+5. Checks installed package dependencies.
 
-After completing the setup, run:
+The project uses separate environments to manage dependencies independently:
+
+- `.venv` — Food Image Classification.
+- `.venv_spam` — Spam Message Detection.
+- `.venv_numeric` — Food Price Prediction.
+
+This separation helps avoid dependency conflicts between the different modules.
+
+## 3. Run the Application
+
+After completing the setup, execute:
 
 ```bash
 Run_Dashboard.bat
 ```
 
-The Food Intelligence dashboard will open, allowing you to navigate between the three Machine Learning modules.
+The Food Intelligence desktop dashboard will open, allowing you to navigate between the three Machine Learning modules.
 
-## Using the Application
+# Using the Application
 
-The desktop application provides a unified dashboard with three main modules:
+The desktop application provides a unified dashboard with three main modules.
 
 ### Food Price Prediction
+
 Users can enter the required input features and receive a predicted food price using the trained regression model.
 
 ### Food Image Classification
-Users can select a fruit image and receive the predicted fruit category.
+
+Users can select a fruit image and receive the predicted fruit category along with its prediction probability.
+
+The application uses the saved Weighted Soft Voting Ensemble without retraining the models.
 
 ### Spam Message Detection
+
 Users can enter a text message and receive a prediction indicating whether the message is Spam or Ham.
 
-## Model Saving and Reusability
+# Model Saving and Reusability
 
 The project saves trained Machine Learning models and preprocessing components so that the application can load and reuse them.
 
@@ -355,32 +416,23 @@ This approach provides several benefits:
 - Avoids retraining models every time the application starts.
 - Reduces prediction time.
 - Keeps training and prediction workflows separate.
-- Makes the application easier to use.
+- Ensures consistent preprocessing during inference.
+- Makes the application easier to use and maintain.
 
-## Evaluation and Results
+# Evaluation and Results
 
 The project evaluates its models using metrics appropriate for each Machine Learning task:
 
 - **Regression:** MAE, RMSE, and R².
 - **Image Classification:** Accuracy, Precision, Recall, and F1-Score.
 - **Clustering:** Silhouette Score, ARI, and NMI.
-- **Text Classification:** Classification performance for Logistic Regression and Linear SVM.
+- **Text Classification:** Accuracy, Precision, Recall, F1-Score, and Confusion Matrix.
 
-The numerical and image classification modules include saved evaluation results for model comparison.
+The project includes saved evaluation results for model comparison and performance analysis.
 
-## Future Improvements
+# Team Project
 
-- Improve model performance through additional feature engineering and hyperparameter tuning.
-- Expand the fruit image dataset with more categories.
-- Improve clustering performance and analyze cluster assignments.
-- Add more detailed evaluation visualizations.
-- Enhance the GUI design and user experience.
-- Support additional food categories and datasets.
-- Improve model deployment and portability across different operating systems.
-
-## Team Project
-
-This project was developed as a collaborative Machine Learning project, combining multiple algorithms and data-processing techniques into one integrated application.
+Food Intelligence ML was developed as a collaborative Machine Learning project, combining multiple algorithms and data-processing techniques into one integrated desktop application.
 
 Each module demonstrates a different application of Machine Learning, from numerical prediction to image recognition and text classification.
 
