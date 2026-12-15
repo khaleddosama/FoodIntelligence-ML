@@ -5,7 +5,7 @@ from collections import Counter
 
 sys.dont_write_bytecode = True
 root = Path(__file__).resolve().parent
-test = root / 'food_image_classification/data/processed/fruits_5_classes/Test'
+test = root / 'food_image_classification/data/processed/fruits_5_classes_70_15_15/Test'
 if len(sys.argv) > 1:
     test = Path(sys.argv[1])
 if not test.is_dir():
