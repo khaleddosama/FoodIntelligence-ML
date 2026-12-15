@@ -1,5 +1,5 @@
 
-"""Inference using the existing Fruits-360 HOG classifier."""
+"""Inference using the Weighted Soft Voting ensemble."""
 
 from pathlib import Path
 from functools import lru_cache
@@ -13,53 +13,103 @@ from skimage.feature import hog
 
 @lru_cache(maxsize=1)
 def load_artifacts():
-    root = Path(__file__).resolve().parent / "models"
+    """Load the saved ensemble model only once."""
 
-    model = joblib.load(
-        root / "logistic_regression_model.joblib"
-    )
+    models_path = Path(__file__).resolve().parent / "models"
 
-    return model
+    ensemble_path = models_path / "ensemble_model.joblib"
+
+    if not ensemble_path.exists():
+        raise FileNotFoundError(
+            f"Ensemble model not found: {ensemble_path}"
+        )
+
+    ensemble = joblib.load(ensemble_path)
+
+    return ensemble
 
 
-def predict_image(path):
-    with Image.open(path) as source:
+def extract_image_features(image_path):
+    """Apply the same preprocessing and HOG extraction used during training."""
+
+    with Image.open(image_path) as source:
         img = source.convert("RGB")
 
+    # Resize while preserving aspect ratio
     img.thumbnail((100, 100))
 
+    # Create a white 100x100 background
     canvas = Image.new("RGB", (100, 100), "white")
+
+    # Center the image
     canvas.paste(
         img,
         ((100 - img.width) // 2, (100 - img.height) // 2)
     )
 
-    # Match the notebook's intermediate JPEG save and reload.
+    # Save and reload as JPEG to match the training preprocessing
     buffer = BytesIO()
     canvas.save(buffer, format="JPEG")
     buffer.seek(0)
 
     with Image.open(buffer) as processed:
-        array = np.array(processed.convert("L"))
+        gray_image = np.array(processed.convert("L"))
 
+    # Extract HOG features
     features = hog(
-        array,
+        gray_image,
         orientations=9,
         pixels_per_cell=(8, 8),
         cells_per_block=(2, 2),
         block_norm="L2-Hys"
     )
 
-    model = load_artifacts()
+    return features.reshape(1, -1)
 
-    # Pass raw HOG features.
-    # The Pipeline applies StandardScaler internally.
-    features = features.reshape(1, -1)
 
-    label = str(model.predict(features)[0])
+def predict_image(image_path):
+    """
+    Predict a fruit using Weighted Soft Voting.
 
-    scores = dict(
-        zip(model.classes_, model.predict_proba(features)[0])
-    )
+    Returns:
+        tuple: (predicted fruit name, winning class probability)
+    """
 
-    return label, float(scores[label])
+    # 1. Extract HOG features
+    features = extract_image_features(image_path)
+
+    # 2. Load ensemble components
+    ensemble = load_artifacts()
+
+    logistic_model = ensemble["logistic_model"]
+    knn_model = ensemble["knn_model"]
+
+    weights = ensemble["weights"]
+    classes = ensemble["classes"]
+    knn_class_order = ensemble["knn_class_order"]
+
+    # 3. Get probabilities from both models
+    lr_probabilities = logistic_model.predict_proba(features)
+
+    knn_probabilities = knn_model.predict_proba(features)
+
+    # 4. Align KNN classes with Logistic Regression classes
+    knn_probabilities = knn_probabilities[:, knn_class_order]
+
+    # 5. Apply Weighted Soft Voting
+    lr_weight, knn_weight = weights
+
+    final_probabilities = (
+        lr_weight * lr_probabilities
+        + knn_weight * knn_probabilities
+    ) / (lr_weight + knn_weight)
+
+    # 6. Get the predicted class
+    predicted_index = np.argmax(final_probabilities, axis=1)[0]
+
+    predicted_name = str(classes[predicted_index])
+
+    # Probability of the predicted class
+    score = float(final_probabilities[0, predicted_index])
+
+    return predicted_name, score
