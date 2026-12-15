@@ -58,7 +58,7 @@ The application provides a unified dashboard where users can access all three mo
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
 | Linear Regression | 9.6284 | 14.9058 | 0.9037 |
-| KNN Regressor (k=5) | 3.7977 | 7.7191 | 0.9742 |
+| K-means Regressor (k=5) | 3.7977 | 7.7191 | 0.9742 |
 
 **Best Model:** KNN Regressor, based on the reported evaluation results.
 
