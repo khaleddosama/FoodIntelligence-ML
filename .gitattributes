@@ -1,3 +1,2 @@
 food_image_classification/data/processed/fruits_5_classes/**/*.jpg filter=lfs diff=lfs merge=lfs -text
-*.joblib filter=lfs diff=lfs merge=lfs -text
 food_image_classification/data/processed/fruits_5_classes_70_15_15/**/*.jpg filter=lfs diff=lfs merge=lfs -text
