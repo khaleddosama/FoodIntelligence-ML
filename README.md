@@ -35,7 +35,7 @@ The application provides a unified dashboard where users can access all three mo
 ### Machine Learning Algorithms
 
 - Linear Regression
-- K-Nearest Neighbors (KNN) Regressor
+- K-means Regressor
 
 ### Workflow
 
