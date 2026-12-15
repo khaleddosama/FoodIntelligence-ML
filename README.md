@@ -175,7 +175,7 @@ predicted_class, probability = predict_image(image_path)
 
 print("Predicted Fruit:", predicted_class)
 print("Prediction Probability:", probability)
-
+```
 ### 3. Spam Message Detection
 
 **Objective:** Classify text messages as Spam or Ham using Natural Language Processing (NLP) and Machine Learning algorithms.
